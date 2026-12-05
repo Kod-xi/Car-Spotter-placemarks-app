@@ -65,6 +65,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DisplayMode
@@ -92,6 +93,9 @@ fun CarSpotterUpdate(
 ) {
 
     val brandModelState = rememberTextFieldState(initialText = car?.brandModel ?: "")
+
+    var isbrandModelError by rememberSaveable { mutableStateOf(false) }
+
     val descriptionState = rememberTextFieldState(initialText = car?.description ?: "")
     val datePickerState = rememberDatePickerState(
         initialSelectedDate = Clock.System.todayIn(TimeZone.currentSystemDefault()).toJavaLocalDate(),
@@ -122,6 +126,8 @@ fun CarSpotterUpdate(
 
     val xCoordState = rememberTextFieldState(initialText = car?.x.toString())
     val yCoordState = rememberTextFieldState(initialText = car?.y.toString())
+
+    var isCoordError by rememberSaveable { mutableStateOf(false) }
 
     if(!showMap){
         Column(
@@ -184,7 +190,26 @@ fun CarSpotterUpdate(
                             focusedBorderColor = Color(0xFFC78EFF),
                             unfocusedBorderColor = Color(0xFFC78EFF),
                             disabledBorderColor = Color(0xFFC78EFF),
-                            errorBorderColor = Color(0xFFC78EFF),)
+                            errorBorderColor = Color(0xFFC78EFF),),
+                        isError = isbrandModelError,
+                        supportingText = {
+                            if (isbrandModelError) {
+                                Text(
+                                    text = "Brand / Model cannot be empty",
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        },
+                        trailingIcon = {
+                            if (isbrandModelError) {
+                                Icon(
+                                    imageVector = Icons.Filled.Error,
+                                    contentDescription = "Error",
+                                    tint = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
                     )
 
                     Text(
@@ -313,7 +338,26 @@ fun CarSpotterUpdate(
                                 focusedBorderColor = Color(0xFFC78EFF),
                                 unfocusedBorderColor = Color(0xFFC78EFF),
                                 disabledBorderColor = Color(0xFFC78EFF),
-                                errorBorderColor = Color(0xFFC78EFF),)
+                                errorBorderColor = Color(0xFFC78EFF),),
+                            isError = isCoordError,
+                            supportingText = {
+                                if (isCoordError) {
+                                    Text(
+                                        text = "Invalid Coordinates",
+                                        color = MaterialTheme.colorScheme.error,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
+                            },
+                            trailingIcon = {
+                                if (isCoordError) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Error,
+                                        contentDescription = "Error",
+                                        tint = MaterialTheme.colorScheme.error
+                                    )
+                                }
+                            }
                         )
 
                         Text(
@@ -342,7 +386,26 @@ fun CarSpotterUpdate(
                                 focusedBorderColor = Color(0xFFC78EFF),
                                 unfocusedBorderColor = Color(0xFFC78EFF),
                                 disabledBorderColor = Color(0xFFC78EFF),
-                                errorBorderColor = Color(0xFFC78EFF),)
+                                errorBorderColor = Color(0xFFC78EFF),),
+                            isError = isCoordError,
+                            supportingText = {
+                                if (isCoordError) {
+                                    Text(
+                                        text = "Invalid Coordinates",
+                                        color = MaterialTheme.colorScheme.error,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
+                            },
+                            trailingIcon = {
+                                if (isCoordError) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Error,
+                                        contentDescription = "Error",
+                                        tint = MaterialTheme.colorScheme.error
+                                    )
+                                }
+                            }
                         )
 
                         IconButton(
@@ -372,17 +435,39 @@ fun CarSpotterUpdate(
             ){
                 IconButton(
                     onClick = {
-                        val updatedCar = CarDetails(
-                            id = car?.id ?: Uuid.random(),
-                            brandModel = brandModelState.text.toString(),
-                            description = descriptionState.text.toString(),
-                            dateSpotted = datePickerState.getSelectedDate()?.toKotlinLocalDate(),
-                            imageUri = imageUri?.toString(),
-                            x = xCoordState.text.toString().toDoubleOrNull() ?: 0.0,
-                            y = yCoordState.text.toString().toDoubleOrNull() ?: 0.0
-                        )
-                        AppData.carStore.update(updatedCar)
-                        onReturn()
+
+                        if(!brandModelState.text.toString().trim().isBlank()) {
+                            isbrandModelError = false
+                            if (xCoordState.text.toString().toDoubleOrNull() != null &&
+                                yCoordState.text.toString().toDoubleOrNull() != null
+                            ) {
+                                if (xCoordState.text.toString().toDouble() in -90.0..90.0 &&
+                                    yCoordState.text.toString().toDouble() in -90.0..90.0
+                                ) {
+                                    val updatedCar = CarDetails(
+                                        id = car?.id ?: Uuid.random(),
+                                        brandModel = brandModelState.text.toString(),
+                                        description = descriptionState.text.toString(),
+                                        dateSpotted = datePickerState.getSelectedDate()?.toKotlinLocalDate(),
+                                        imageUri = imageUri?.toString(),
+                                        x = xCoordState.text.toString().toDouble(),
+                                        y = yCoordState.text.toString().toDouble()
+                                    )
+
+                                    AppData.carStore.update(updatedCar)
+                                    onReturn()
+                                }
+                                else{
+                                    isCoordError = true
+                                }
+                            }
+                            else{
+                                isCoordError = true
+                            }
+                        }
+                        else{
+                            isbrandModelError = true
+                        }
                     },
                     Modifier.weight(1f)
                 ) {
