@@ -22,11 +22,14 @@ import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DirectionsCarFilled
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,25 +57,34 @@ import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
 @Composable
-fun CarSpotterMain(cars: List<CarDetails>, onAddCar: () -> Unit, onEditCar: (CarDetails) -> Unit, onDeleteCar: (CarDetails) -> Unit, onFindCar: () -> Unit ) {
+fun CarSpotterMain(cars: List<CarDetails>, onAddCar: () -> Unit, onEditCar: (CarDetails) -> Unit, onDeleteCar: (CarDetails) -> Unit, onFindCar: () -> Unit, onMapList: () -> Unit ) {
 
     var selectedBoxId by remember { mutableStateOf<Uuid?>(null)}
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Top
     ) {
-        Text(
-            text = "Car Spotter",
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Color(0xFFC78EFF))
-                .padding(12.dp),
+        Card(
+            shape = RoundedCornerShape(0.dp),
+            colors = CardDefaults.cardColors(MaterialTheme.colorScheme.background),
+        ){
+            Text(
+                text = "Car Spotter",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp, 30.dp, 12.dp, 12.dp),
 
-            textAlign = TextAlign.Center,
-            fontSize = 48.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color.Black
+                textAlign = TextAlign.Center,
+                fontSize = 48.sp,
+                fontWeight = FontWeight.Bold,
             )
+
+        }
+        HorizontalDivider(
+            thickness = 2.dp,
+            color = Color(0xFFC78EFF)
+        )
+
         Column(
             Modifier.weight(1f)
         ){
@@ -204,12 +216,12 @@ fun CarSpotterMain(cars: List<CarDetails>, onAddCar: () -> Unit, onEditCar: (Car
             }
 
             IconButton(
-                onClick = {},
+                onClick = {onMapList()},
                 Modifier.weight(1f)
             ) {
                 Icon(
-                    Icons.Filled.Check,
-                    contentDescription = "Check",
+                    Icons.Filled.Map,
+                    contentDescription = "Map",
                     tint = Color.Black
                 )
             }
@@ -232,7 +244,8 @@ fun CarSpotterMainPreview() {
             onAddCar = {},
             onEditCar = {},
             onDeleteCar = {},
-            onFindCar = {}
+            onFindCar = {},
+            onMapList = {}
         )
     }
 }

@@ -62,9 +62,16 @@ import androidx.compose.ui.res.painterResource
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.filled.Map
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DisplayMode
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -121,21 +128,26 @@ fun CarSpotterUpdate(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.Top
         ) {
-            Text(
-                text = "Edit Car",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color(0xFFC78EFF))
-                    .padding(12.dp),
+            Card(
+                shape = RoundedCornerShape(0.dp),
+                colors = CardDefaults.cardColors(MaterialTheme.colorScheme.background),
+            ){
+                Text(
+                    text = "Edit Car",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp, 30.dp, 12.dp, 12.dp),
 
-                textAlign = TextAlign.Center,
-                fontSize = 48.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.Black
+                    textAlign = TextAlign.Center,
+                    fontSize = 48.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+
+            }
+            HorizontalDivider(
+                thickness = 2.dp,
+                color = Color(0xFFC78EFF)
             )
-
-
-
 
             Card(
                 Modifier.weight(1f)
@@ -155,15 +167,24 @@ fun CarSpotterUpdate(
                         fontWeight = FontWeight.Bold
                     )
 
-                    TextField(
+                    OutlinedTextField(
                         state = brandModelState,
                         modifier = Modifier.padding(bottom = 5.dp),
-                        lineLimits = TextFieldLineLimits.SingleLine,
+                        lineLimits = TextFieldLineLimits.Default,
                         textStyle =
                             TextStyle(
                                 fontSize = 22.sp,
                             ),
-                        shape = RoundedCornerShape(48.dp)
+                        shape = RoundedCornerShape(48.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = Color.Transparent,
+                            unfocusedContainerColor = Color.Transparent,
+                            disabledContainerColor = Color.Transparent,
+                            errorContainerColor = Color.Transparent,
+                            focusedBorderColor = Color(0xFFC78EFF),
+                            unfocusedBorderColor = Color(0xFFC78EFF),
+                            disabledBorderColor = Color(0xFFC78EFF),
+                            errorBorderColor = Color(0xFFC78EFF),)
                     )
 
                     Text(
@@ -173,7 +194,7 @@ fun CarSpotterUpdate(
                         fontWeight = FontWeight.Bold
                     )
 
-                    TextField(
+                    OutlinedTextField(
                         state = descriptionState,
                         modifier = Modifier.padding(bottom = 5.dp),
                         lineLimits = TextFieldLineLimits.Default,
@@ -181,7 +202,16 @@ fun CarSpotterUpdate(
                             TextStyle(
                                 fontSize = 22.sp,
                             ),
-                        shape = RoundedCornerShape(48.dp)
+                        shape = RoundedCornerShape(48.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = Color.Transparent,
+                            unfocusedContainerColor = Color.Transparent,
+                            disabledContainerColor = Color.Transparent,
+                            errorContainerColor = Color.Transparent,
+                            focusedBorderColor = Color(0xFFC78EFF),
+                            unfocusedBorderColor = Color(0xFFC78EFF),
+                            disabledBorderColor = Color(0xFFC78EFF),
+                            errorBorderColor = Color(0xFFC78EFF),)
                     )
 
                     Text(
@@ -194,9 +224,25 @@ fun CarSpotterUpdate(
                     DatePicker(
                         state = datePickerState,
                         showModeToggle = true,
-                        modifier = Modifier.padding(bottom = 5.dp)
+                        modifier = Modifier
                             .padding(bottom = 5.dp)
-                            .clip(RoundedCornerShape(28.dp)),
+                            .clip(RoundedCornerShape(28.dp))
+                            .border(1.dp, Color(0xFFC78EFF), RoundedCornerShape(28.dp)),
+                        colors = DatePickerDefaults.colors(
+                            containerColor = Color.Transparent,
+                            navigationContentColor = Color(0xFFC78EFF),
+                            dividerColor = Color(0xFFC78EFF),
+                            dateTextFieldColors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent,
+                                errorContainerColor = Color.Transparent,
+                                focusedIndicatorColor = Color(0xFFC78EFF),
+                                focusedLabelColor = Color(0xFFC78EFF)
+                            ),
+
+                            ),
+                        focusRequester = null
                     )
 
                     Text(
@@ -216,6 +262,9 @@ fun CarSpotterUpdate(
                                 .clickable{
                                     picker.launch(arrayOf("image/*"))
                                 }
+                                .padding(bottom = 5.dp)
+                                .clip(RoundedCornerShape(28.dp))
+                                .border(1.dp, Color(0xFFC78EFF), RoundedCornerShape(28.dp)),
                         )
                     }
                     else{
@@ -228,6 +277,9 @@ fun CarSpotterUpdate(
                                 .clickable{
                                     picker.launch(arrayOf("image/*"))
                                 }
+                                .padding(bottom = 5.dp)
+                                .clip(RoundedCornerShape(28.dp))
+                                .border(1.dp, Color(0xFFC78EFF), RoundedCornerShape(28.dp))
                         )
                     }
 
@@ -242,7 +294,7 @@ fun CarSpotterUpdate(
                             fontWeight = FontWeight.Bold
                         )
 
-                        TextField(
+                        OutlinedTextField(
                             state = xCoordState,
                             modifier = Modifier.padding(bottom = 5.dp, end = 5.dp)
                                 .weight(2f),
@@ -252,7 +304,16 @@ fun CarSpotterUpdate(
                                     fontSize = 22.sp,
                                 ),
                             shape = RoundedCornerShape(48.dp),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent,
+                                errorContainerColor = Color.Transparent,
+                                focusedBorderColor = Color(0xFFC78EFF),
+                                unfocusedBorderColor = Color(0xFFC78EFF),
+                                disabledBorderColor = Color(0xFFC78EFF),
+                                errorBorderColor = Color(0xFFC78EFF),)
                         )
 
                         Text(
@@ -262,7 +323,7 @@ fun CarSpotterUpdate(
                             fontWeight = FontWeight.Bold
                         )
 
-                        TextField(
+                        OutlinedTextField(
                             state = yCoordState,
                             modifier = Modifier.padding(bottom = 5.dp, end = 5.dp)
                                 .weight(2f),
@@ -272,7 +333,16 @@ fun CarSpotterUpdate(
                                     fontSize = 22.sp,
                                 ),
                             shape = RoundedCornerShape(48.dp),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent,
+                                errorContainerColor = Color.Transparent,
+                                focusedBorderColor = Color(0xFFC78EFF),
+                                unfocusedBorderColor = Color(0xFFC78EFF),
+                                disabledBorderColor = Color(0xFFC78EFF),
+                                errorBorderColor = Color(0xFFC78EFF),)
                         )
 
                         IconButton(
