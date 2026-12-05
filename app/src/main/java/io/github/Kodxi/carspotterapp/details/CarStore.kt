@@ -25,11 +25,13 @@ class CarStore(private val file: File) : IStore {
     }
 
     override fun create(car: CarDetails) {
+        car.validate()
         cars.add(car)
         save()
     }
 
     override fun update(car: CarDetails): Boolean {
+        car.validate()
         val foundCar = findOne(car.id)
         return if (foundCar != null) {
             foundCar.brandModel = car.brandModel
