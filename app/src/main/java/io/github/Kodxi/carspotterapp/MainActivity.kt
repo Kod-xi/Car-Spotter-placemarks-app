@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import io.github.Kodxi.carspotterapp.ui.theme.CarSpotterAppTheme
@@ -22,6 +23,9 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -67,6 +71,13 @@ class MainActivity : ComponentActivity() {
                 )
             }
 
+
+            val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+
+            insetsController.hide(WindowInsetsCompat.Type.systemBars())
+            insetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+
             CarSpotterAppTheme {
 
                 Surface(
@@ -97,6 +108,10 @@ class MainActivity : ComponentActivity() {
                                 onFindCar = {
                                     Timber.d("Navigating To Search")
                                     navController.navigate("search")
+                                },
+                                onMapList = {
+                                    Timber.d("Navigating To Map List")
+                                    navController.navigate("mapList")
                                 }
                             )
                         }
@@ -138,6 +153,20 @@ class MainActivity : ComponentActivity() {
                                     Timber.d("Navigating To Main")
                                     navController.navigate("main")
                                 }
+                            )
+                        }
+                        composable("mapList"){
+                            CarSpotterMapList(
+                                cars = cars,
+                                onReturn = {
+                                    Timber.d("Navigating To Main")
+                                    navController.navigate("main")
+                                },
+                                onEdit = { car ->
+                                    navController.navigate("update/${car.id}")
+                                    Timber.d("Navigating To Edit")
+                                }
+
                             )
                         }
                     }

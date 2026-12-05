@@ -20,9 +20,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -55,17 +58,26 @@ fun CarSpotterSearch(onReturn: () -> Unit){
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Top,
     ) {
-        Text(
-            text = "Find Car",
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Color(0xFFC78EFF))
-                .padding(12.dp),
+        Card(
+            shape = RoundedCornerShape(0.dp),
+            colors = CardDefaults.cardColors(MaterialTheme.colorScheme.background),
+        ){
+            Text(
+                text = "Find Car",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp, 30.dp, 12.dp, 12.dp),
 
-            textAlign = TextAlign.Center,
-            fontSize = 48.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color.Black
+                textAlign = TextAlign.Center,
+                fontSize = 48.sp,
+                fontWeight = FontWeight.Bold,
+            )
+
+        }
+
+        HorizontalDivider(
+            thickness = 2.dp,
+            color = Color(0xFFC78EFF)
         )
 
         val uuidState = rememberTextFieldState(initialText = "")
@@ -90,7 +102,7 @@ fun CarSpotterSearch(onReturn: () -> Unit){
                     fontWeight = FontWeight.Bold,
                 )
 
-                TextField(
+                OutlinedTextField(
                     state = uuidState,
                     modifier = Modifier.padding(bottom = 5.dp),
                     lineLimits = TextFieldLineLimits.SingleLine,
@@ -98,7 +110,16 @@ fun CarSpotterSearch(onReturn: () -> Unit){
                         TextStyle(
                             fontSize = 22.sp,
                         ),
-                    shape = RoundedCornerShape(48.dp)
+                    shape = RoundedCornerShape(48.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        disabledContainerColor = Color.Transparent,
+                        errorContainerColor = Color.Transparent,
+                        focusedBorderColor = Color(0xFFC78EFF),
+                        unfocusedBorderColor = Color(0xFFC78EFF),
+                        disabledBorderColor = Color(0xFFC78EFF),
+                        errorBorderColor = Color(0xFFC78EFF),)
                 )
             }
         }
@@ -225,7 +246,8 @@ fun CarSpotterSearch(onReturn: () -> Unit){
             ) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back"
+                    contentDescription = "Back",
+                    tint = Color.Black
                 )
             }
         }
