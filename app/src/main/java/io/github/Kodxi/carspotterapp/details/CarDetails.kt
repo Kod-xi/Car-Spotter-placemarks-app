@@ -18,12 +18,11 @@ data class CarDetails(
 ){
     fun validate() {
         require(brandModel.isNotBlank()){
-            "Model must not be empty"
+            "Brand / Model must not be empty"
         }
         require(x.isFinite() && x in -90.0..90.0){
 
         }
-
         require(y.isFinite() && y in -90.0..90.0){
             "Longitude must be between -180 and 180."
         }
